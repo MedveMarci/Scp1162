@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
+using InventorySystem.Items;
 using InventorySystem.Items.Usables.Scp330;
 using MapGeneration;
 using UnityEngine;
@@ -8,23 +9,21 @@ namespace Scp1162;
 
 public class Config
 {
-    [Description("Enable debug messages")] 
-    public bool Debug { get; set; } = false;
+    [Description("Enable debug messages")] public bool Debug { get; set; } = false;
 
     [Description("Should SCP-1162 use pickup interaction?")]
     public bool UsePickup { get; set; } = false;
 
     [Description("Can Scp-3114 use SCP-1162?")]
     public bool CanScp3114Use { get; set; } = false;
-    
+
     [Description("Can SCPs (SCP-3114 is not included here) use SCP-1162?")]
     public bool CanScpsUse { get; set; } = false;
 
     [Description("Should Scp-1162 give the weapon with ammo (if the item given is a weapon)")]
     public bool GiveWeaponWithAmmo { get; set; } = false;
 
-    [Description(
-        "How much damage should players get when using Scp-1162 without holding an item in hand (set to 0 to disable)")]
+    [Description("How much damage should players get when using Scp-1162 without holding an item in hand (set to 0 to disable)")]
     public int HealthMinus { get; set; } = 25;
 
     [Description("The chance that the item disappears in % (set to 0 to disable)")]
@@ -78,8 +77,7 @@ public class Config
     public string DamageHint { get; set; } = "<color=red>Dont stick your Hand in unknown holes ( ͡° ͜ʖ ͡° )</color>";
 
     [Description("Message sent when interacting with Scp-1162")]
-    public string InteractionHint { get; set; } =
-        "<i>You put an item into </i><color=yellow>SCP-1162</color><i> and got Another!</i>";
+    public string InteractionHint { get; set; } = "<i>You put an item into </i><color=yellow>SCP-1162</color><i> and got Another!</i>";
 
     [Description("Message sent when the item disappears")]
     public string LostItemHint { get; set; } = "<color=red>You lost your item</color>";
@@ -114,8 +112,11 @@ public class Config
     public class CustomRoomLocationData
     {
         public RoomName RoomName { get; set; }
+
         public Vector3 Offset { get; set; }
+
         public Vector3 Rotation { get; set; }
+
         public float Chance { get; set; }
     }
 }

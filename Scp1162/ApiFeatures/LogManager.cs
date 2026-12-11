@@ -6,6 +6,7 @@ namespace Scp1162.ApiFeatures;
 internal static class LogManager
 {
     private static bool DebugEnabled => Scp1162.Singleton?.Config.Debug ?? false;
+
     private static string PluginName => Scp1162.Singleton?.Name ?? "Scp1162";
 
     public static void Debug(string message)
